@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hau Cutting - Landing Page</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-blue: #4A8CFF;
+            --text-main: #2D3436;
+            --text-muted: #636E72;
+            --bg-light: #FFFFFF;
+            --border-color: #F1F2F6;
+            --btn-gray: #F1F2F6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            background-color: var(--bg-light);
+            padding-top: 80px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        .header-nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            transition: box-shadow 0.3s ease;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-nav.scrolled {
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+            border-bottom: none;
+        }
+
+        nav {
+            padding: 15px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 20px;
+            color: var(--text-main);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-blue);
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: transform 0.2s, opacity 0.2s;
+            text-align: center;
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+        }
+
+        .btn-blue {
+            background-color: var(--primary-blue);
+            color: #fff;
+        }
+
+        .btn-border {
+            border: 1px solid var(--text-main);
+            background-color: var(--bg-light);
+            color: var(--text-main);
+        }
+
+        .btn-gray {
+            background-color: var(--btn-gray);
+            color: var(--text-main);
+        }
+
+        /* --- HERO --- */
+        .hero {
+            display: flex;
+            align-items: center;
+            padding: 60px 0;
+            gap: 50px;
+        }
+
+        .hero-content {
+            flex: 1.2;
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: right;
+        }
+
+        .hero-content h1 {
+            font-size: clamp(30px, 5vw, 46px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-blue);
+        }
+
+        .hero-content p {
+            color: var(--text-muted);
+            margin-bottom: 35px;
+            max-width: 520px;
+            font-size: 15px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+        }
+
+        .hero-image img {
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .layanan {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 28px;
+            margin-bottom: 40px;
+            font-weight: 700;
+        }
+
+        .accordion {
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .accordion-item {
+            margin-bottom: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--primary-blue);
+            border: 1px solid var(--primary-blue);
+        }
+
+        .accordion-header {
+            padding: 18px 25px;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .accordion-content {
+            background: #fff;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-content p {
+            padding: 20px 25px;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .accordion-item.active .accordion-content {
+            max-height: 350px;
+        }
+
+        .cta {
+            display: flex;
+            align-items: stretch;
+            padding: 80px 0;
+            gap: 50px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .cta-map {
+            flex: 1;
+            min-height: 400px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .cta-map iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+            display: block;
+        }
+
+        .cta-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .cta-btns-group {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 15px;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .cta-btns-group .btn {
+            flex: 1;
+            min-width: 180px;
+        }
+
+        footer {
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        .floating-group {
+            position: fixed;
+            bottom: 30px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 2000;
+        }
+
+        .float-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .float-up {
+            background-color: #BDC3C7;
+        }
+
+        .float-wa {
+            background-color: #25D366;
+            text-decoration: none;
+        }
+
+        /* --- MOBILE RESPONSIVE (NAVBAR HILANG) --- */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 60px;
+            }
+
+            /* Sembunyikan Nav Links dan Tombol di Header Mobile */
+            .nav-links,
+            .nav-desktop-btn {
+                display: none !important;
+            }
+
+            /* Center Logo di Mobile agar rapi */
+            nav {
+                justify-content: center;
+                padding: 12px 0;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+            }
+
+            .cta {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 0;
+                align-items: center;
+            }
+
+            .cta-map {
+                order: -1;
+                width: 100%;
+                flex: none;
+                min-height: 250px;
+                height: 300px;
+                margin-bottom: 25px;
+                border-radius: 15px;
+            }
+
+            .cta-map iframe {
+                height: 100% !important;
+            }
+
+            .cta-content {
+                align-items: center;
+                width: 100%;
+                flex: none;
+            }
+
+            .hero-btns {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .hero-btns .btn {
+                width: 100%;
+            }
+
+            .hero-image {
+                order: -1;
+                margin-bottom: 20px;
+            }
+
+            .hero-image img {
+                max-width: 280px;
+                margin: 0 auto;
+                display: block;
+            }
+
+            .cta-map {
+                order: -1;
+                width: 100%;
+                flex: none;
+                min-height: 300px;
+                margin-bottom: 20px;
+            }
+
+            .cta-content {
+                align-items: center;
+                width: 100%;
+                flex: none;
+            }
+
+            .cta-btns-group {
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+            }
+
+            .cta-btns-group .btn {
+                width: 100%;
+                min-width: unset;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header-nav" id="headerNav">
+        <div class="container">
+            <nav>
+                <div class="logo">Hau Cutting Sticker</div>
+                <ul class="nav-links">
+                    <li><a href="#">Beranda</a></li>
+                    <li><a href="#layanan">Layanan</a></li>
+                    <li><a href="#kontak">Kontak</a></li>
+                </ul>
+                <a href="https://wa.me/628118062929" class="btn btn-blue nav-desktop-btn">Hubungi Kami</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Solusi <span>Cutting Sticker</span> <br> Presisi & Profesional</h1>
+                <p>Kami menghadirkan hasil cutting sticker yang rapi, detail, dan tahan lama dengan pengemasan yang
+                    aman.</p>
+                <div class="hero-btns">
+                    <a href="https://wa.me/628118062929" class="btn btn-blue">Pesan Sekarang</a>
+                    <a href="https://wa.me/628118062929" class="btn btn-border">Hubungi Kami</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="/images/Calling-amico.svg" alt="Hero">
+            </div>
+        </section>
+
+        <section id="layanan" class="layanan">
+            <h2 class="section-title">Layanan Kami</h2>
+            <div class="accordion">
+                <div class="accordion-item active">
+                    <div class="accordion-header">Apa saja layanan yang tersedia? <i class="fas fa-chevron-up"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Kami menyediakan layanan cutting sticker dengan hasil rapi dan berkualitas, serta didukung
+                            dengan pengemasan dan pengantaran yang aman.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Bagaimana kualitas hasil pengerjaan? <i
+                            class="fas fa-chevron-down"></i></div>
+                    <div class="accordion-content">
+                        <p>Setiap pesanan dikerjakan dengan ketelitian tinggi untuk menghasilkan hasil yang rapi,
+                            konsisten, dan tahan lama.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Apakah produk aman saat pengiriman? <i
+                            class="fas fa-chevron-down"></i></div>
+                    <div class="accordion-content">
+                        <p>Ya, setiap produk dikemas dengan perlindungan khusus agar tetap dalam kondisi terbaik sampai
+                            tujuan.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Berapa lama proses pengerjaan? <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <p>Waktu pengerjaan disesuaikan dengan tingkat detail pesanan, dengan tetap menjaga kualitas
+                            hasil.</p>
+                    </div>
+                </div>
+                <div class="accordion-item">
+                    <div class="accordion-header">Bagaimana cara pemesanan? <i class="fas fa-chevron-down"></i></div>
+                    <div class="accordion-content">
+                        <p>Anda dapat menghubungi kami melalui kontak WhatsApp yang tersedia untuk konsultasi dan
+                            pemesanan.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" class="cta">
+            <div class="cta-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d1323.7300586613576!2d106.59233520567746!3d-6.16980575580254!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1sen!2sid!4v1775060379832!5m2!1sen!2sid"
+                    width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+
+            <div class="cta-content">
+                <h2>Siap Bekerja Sama Dengan Kami?</h2>
+                <p>Kunjungi workshop kami untuk konsultasi langsung atau hubungi tim kami melalui kontak di bawah ini.
+                </p>
+                <div class="cta-btns-group">
+                    <a href="https://wa.me/628118062929" class="btn btn-border">Hubungi via Telepon</a>
+                    <a href="mailto:cuttingsticker2929@gmail.com" class="btn btn-blue">Hubungi via Email</a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Hau Cutting Sticker. All Rights Reserved</p>
+        </footer>
+    </div>
+
+    <div class="floating-group">
+        <div class="float-btn float-up" onclick="window.scrollTo(0,0)"><i class="fas fa-arrow-up"></i></div>
+        <a href="https://wa.me/628118062929" class="float-btn float-wa"><i class="fab fa-whatsapp"></i></a>
+    </div>
+
+    <script>
+        // Shadow Navbar on Scroll
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('headerNav');
+            window.scrollY > 50 ? header.classList.add('scrolled') : header.classList.remove('scrolled');
+        });
+
+        // FAQ / Accordion Logic
+        const accHeaders = document.querySelectorAll('.accordion-header');
+        accHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Tutup semua yang lain
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                    i.querySelector('i').className = 'fas fa-chevron-down';
+                });
+
+                // Buka yang diklik jika sebelumnya tidak aktif
+                if (!isActive) {
+                    item.classList.add('active');
+                    header.querySelector('i').className = 'fas fa-chevron-up';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
